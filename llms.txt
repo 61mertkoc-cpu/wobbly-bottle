@@ -8,6 +8,14 @@
 - Full Sitemap: https://61mertkoc-cpu.github.io/wobbly-bottle/sitemap.xml
 - Apple App Store (iOS): https://apps.apple.com/app/id6794894168
 - Google Play Store (Android): https://play.google.com/store/apps/details?id=com.wobblybottle.game
+- Terms of Service: https://61mertkoc-cpu.github.io/wobbly-bottle/terms.html
+- Privacy Policy: https://61mertkoc-cpu.github.io/wobbly-bottle/privacy.html
+
+## Latest Release (v1.3.6 — December 2026)
+- **Hologram Arcade Question Card:** Redesigned high-contrast dark-glass question card showing both Asker and Target (`[ASKER] ➔ [TARGET]`) with an instant close safety control.
+- **Smart Turn Authority:** Only the player who just answered spins next, with an automatic 20-second host override to prevent stalled rounds.
+- **In-Game Host Moderation:** Room hosts can kick disruptive players directly from arena avatars during live gameplay.
+- **Instant Room Invite Links:** One-tap `join.html` deep-link invitations for friends across iOS and Android.
 
 ## Question & Prompt Guides by Language
 - English (150+ Questions): https://61mertkoc-cpu.github.io/wobbly-bottle/best-truth-or-dare-questions.html

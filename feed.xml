@@ -5,8 +5,16 @@
   <link>https://61mertkoc-cpu.github.io/wobbly-bottle/</link>
   <description>The premier real-time multiplayer Truth or Dare &amp; Spin the Bottle party game for iOS and Android.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 03 Nov 2026 19:23:20 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 20:20:00 GMT</lastBuildDate>
   <atom:link href="https://61mertkoc-cpu.github.io/wobbly-bottle/feed.xml" rel="self" type="application/rss+xml" />
+
+  <item>
+    <title>Wobbly Bottle v1.3.6 Update: Hologram Arcade Card, Turn Authority &amp; Live Host Controls</title>
+    <link>https://61mertkoc-cpu.github.io/wobbly-bottle/</link>
+    <description>Wobbly Bottle v1.3.6 introduces the high-contrast Hologram Arcade question card with Asker-to-Target headers, smart turn authority with 20s host override, in-game kick moderation, and instant room join links on iOS and Android.</description>
+    <pubDate>Thu, 03 Dec 2026 20:20:00 GMT</pubDate>
+    <guid>https://61mertkoc-cpu.github.io/wobbly-bottle/#v1.3.6</guid>
+  </item>
 
   <item>
     <title>Action Ou Verite Famille Et Ados</title>

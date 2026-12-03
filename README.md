@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://apps.apple.com/app/id6794894168"><img src="https://img.shields.io/badge/App_Store-Download-00f2fe?style=for-the-badge&logo=apple&logoColor=white" alt="iOS App Store" /></a>
   <a href="https://play.google.com/store/apps/details?id=com.wobblybottle.game"><img src="https://img.shields.io/badge/Google_Play-Get_It_On-ff0844?style=for-the-badge&logo=google-play&logoColor=white" alt="Google Play Store" /></a>
-  <a href="https://github.com/61mertkoc-cpu/wobbly-bottle/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/Release-v1.3.0-success?style=for-the-badge" alt="Latest Release" /></a>
+  <a href="https://github.com/61mertkoc-cpu/wobbly-bottle/releases"><img src="https://img.shields.io/badge/Release-v1.3.6-success?style=for-the-badge" alt="Latest Release v1.3.6" /></a>
   <a href="https://github.com/61mertkoc-cpu/wobbly-bottle/discussions"><img src="https://img.shields.io/badge/Discussions-Community_Q%26A-blueviolet?style=for-the-badge" alt="GitHub Discussions" /></a>
   <a href="https://61mertkoc-cpu.github.io/wobbly-bottle/"><img src="https://img.shields.io/badge/Website-Official_Hub-gold?style=for-the-badge" alt="Website" /></a>
 </p>
