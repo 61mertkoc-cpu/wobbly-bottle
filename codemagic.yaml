@@ -10,7 +10,7 @@ workflows:
     environment:
       ios_signing:
         provisioning_profiles:
-          - wb_appstore_secure_202612
+          - wb_appstore_apple_202612
         certificates:
           - wb_ios_distribution_202612
       flutter: 3.41.8
