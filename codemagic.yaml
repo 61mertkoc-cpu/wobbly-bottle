@@ -8,6 +8,11 @@ workflows:
       app_store_connect: Codemagic
     instance_type: mac_mini_m2
     environment:
+      ios_signing:
+        provisioning_profiles:
+          - wb_appstore_secure_202612
+        certificates:
+          - wb_ios_distribution_202612
       flutter: 3.41.8
       xcode: latest
       cocoapods: default
@@ -18,20 +23,17 @@ workflows:
       - name: Get Flutter packages
         script: |
           flutter pub get
-      - name: Set up keychain and provisioning profiles
-        script: |
-          keychain initialize
-          keychain add-certificates --certificate certs/wobbly_credentials.p12 --certificate-password 1234
-          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
-          cp certs/*.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
       - name: Install CocoaPods dependencies
         script: |
           cd ios
           pod install --repo-update
           cd ..
+      - name: Apply the dedicated Wobbly Bottle App Store profile
+        script: |
+          xcode-project use-profiles
       - name: Build ipa for distribution
         script: |
-          flutter build ipa --release --export-options-plist=certs/export_options.plist
+          flutter build ipa --release --export-options-plist="$HOME/export_options.plist"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
