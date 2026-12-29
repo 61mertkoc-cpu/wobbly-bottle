@@ -22,21 +22,43 @@
   sound('music','bgm_party',0.21,true);
   sound('click','btn_click',0.55);
   sound('card','sound_card',0.7);
+  let away=false, frozen=false, blurred=!document.hasFocus();
+  function foreground() {
+    return !away && !frozen && !blurred && !document.hidden && document.hasFocus();
+  }
+  function audible() {
+    return engaged && !muted && !paused && foreground();
+  }
+  // A delayed play event must not restart sound after switching tabs.
+  for(const player of Object.values(audio)) {
+    player.addEventListener('playing',()=>{ if(!audible()) player.pause(); });
+  }
   function play(id) {
-    if(!engaged || document.hidden || paused || muted) return;
+    if(!audible()) return;
     const player=audio[id];
+    if(id==='music' && !player.paused) return;
     if(id!=='music') player.currentTime=0;
     player.play().catch(()=>{});
   }
   function update() {
-    if(muted || paused || document.hidden) Object.values(audio).forEach(a=>a.pause());
+    if(!audible()) Object.values(audio).forEach(a=>a.pause());
     else play('music');
+  }
+  function refocus() {
+    blurred=!document.hasFocus();
+    update();
   }
   for(const name of ['pointerdown','keydown']) window.addEventListener(name,()=>{
     engaged=true;
-    if(audio.music.paused) update();
+    refocus();
   },{passive:true});
-  document.addEventListener('visibilitychange',update);
+  window.addEventListener('blur',()=>{blurred=true;update();});
+  window.addEventListener('focus',refocus);
+  window.addEventListener('pagehide',()=>{away=true;update();});
+  window.addEventListener('pageshow',()=>{away=false;refocus();});
+  document.addEventListener('freeze',()=>{frozen=true;update();});
+  document.addEventListener('resume',()=>{frozen=false;refocus();});
+  document.addEventListener('visibilitychange',refocus);
   // The publisher can call this only after site approval and consent management.
   window.wbEnableAds = function(client) {
     if(!/^ca-pub-\d{16}$/.test(client) || location.protocol!=='https:' || window.adBreak) return;
@@ -53,7 +75,7 @@
   window.wbAction=function(event) {
     if(event==='mute'||event==='unmute'){ muted=event==='mute';update();return; }
     if(event==='click'||event==='card'){ play(event);return; }
-    if(event!=='break'||!ready||paused||document.hidden) return;
+    if(event!=='break'||!ready||paused||!foreground()) return;
     const resume=()=>{paused=false;update();};
     try {window.adBreak({type:'next',name:'table-round-end',beforeAd:()=>{paused=true;update();},afterAd:resume,adBreakDone:resume});}
     catch {resume();}
